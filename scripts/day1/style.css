@@ -12,6 +12,111 @@
             font-weight: 300;
             background-color: #111;
         }
- 
+ /* 기본 스타일 */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
 
+header {
+    text-align: center;
+    padding: 30px 0;
+    background-color: #4CAF50;
+    color: white;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 18px;
+}
+/* 타임라인 컨테이너 */
+.timeline {
+    position: relative;
+    padding: 50px 0;
+    list-style: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 1500px; /* 타임라인 아래 여백 추가 */
+}
+
+/* 가운데 선 */
+.timeline-line {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    background-color: #3498db; /* 기본 색상 */
+    transform: translateX(-50%);
+    transition: height 0.3s ease-in-out; /* 애니메이션 효과 */
+    height: 0; /* 초기 상태에서는 선이 보이지 않도록 */
+}
+
+/* 타임라인 아이템 */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 20px; /* 패딩을 늘려서 더 많은 공간을 차지하게 */
+    box-sizing: border-box;
+    margin-bottom: 50px; /* 항목 간 여백을 크게 설정 */
+    min-height: 150px; /* 최소 높이 추가 */
+}
+
+/* 왼쪽 아이템 */
+.timeline-item.left {
+    left: 0;
+    text-align: left;
+}
+
+/* 오른쪽 아이템 */
+.timeline-item.right {
+    left: 50%;
+    text-align: right;
+}
+
+/* 콘텐츠 스타일 */
+.timeline-item .timeline-content {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 제목 스타일 */
+.timeline-item h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+/* 본문 스타일 */
+.timeline-item p {
+    color: #555;
+}
+
+/* 원형 마커 */
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: -15px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #3498db;
+    border: 4px solid #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 오른쪽 아이템의 원형 마커 */
+.timeline-item.right:before {
+    right: auto;
+    left: -15px;
+}
 
